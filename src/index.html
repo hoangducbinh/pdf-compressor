@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trình nén PDF</title>
+    <meta name="description" content="Nén PDF trực tuyến."/>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.mjs" crossorigin>
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.worker.mjs" crossorigin>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" type="image/svg+xml" href="./images/icon.png">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Trình nén PDF">
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <span class="badge">Pdf Compressor</span>
+        <h1>Trình nén PDF trực tuyến</h1>
+      </header>
+      <p class="muted">Giảm dung lượng PDF ngay trên trình duyệt (không tải file lên server).</p>
+
+      <div class="grid">
+        <!-- Left: Uploader & Progress -->
+        <section class="panel uploader">
+          <div id="dropzone" class="dropzone">
+            <div>
+              <strong>Kéo/thả PDF vào đây</strong><br/>
+              <span class="small">hoặc bấm để chọn file</span>
+            </div>
+            <input id="fileInput" type="file" accept="application/pdf" />
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-bar"><div id="progress" class="progress"></div></div>
+            <div id="status" class="stats"></div>
+          </div>
+        </section>
+
+        <!-- Right: Controls -->
+        <section class="panel controls">
+          <div class="row">
+            <label for="preset">Mức nén</label>
+            <select id="preset">
+              <option value="light">Nhẹ – văn bản (110 DPI, chất lượng 0.7)</option>
+              <option value="balanced" selected>Vừa – khuyến nghị (150 DPI, chất lượng 0.6)</option>
+              <option value="strong">Mạnh – tối đa (96 DPI, chất lượng 0.5)</option>
+              <option value="custom">Tùy chỉnh</option>
+            </select>
+            <div id="customOpts" style="display:none">
+              <div class="range">
+                <label for="dpi">DPI xuất (72–200)</label>
+                <input id="dpi" type="range" min="72" max="200" step="2" value="150"/>
+                <span id="dpiVal" class="pill">150</span>
+              </div>
+              <div class="range">
+                <label for="quality">Chất lượng JPEG (0.3–0.95)</label>
+                <input id="quality" type="range" min="0.3" max="0.95" step="0.01" value="0.6"/>
+                <span id="qualityVal" class="pill">0.60</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <label><input id="grayscale" type="checkbox"/> Chuyển ảnh sang grayscale (giảm thêm dung lượng)</label>
+            <label><input id="fastMode" type="checkbox" checked/> Chế độ nhanh (ít dùng RAM)</label>
+          </div>
+          <div class="row">
+            <button id="compressBtn" class="btn" disabled>Nén PDF</button>
+            <button id="downloadBtn" class="btn btn-secondary" style="display:none">Tải xuống PDF đã nén</button>
+            <div class="hint">Lưu ý: Cách nén này chuyển mỗi trang thành ảnh JPEG nên có thể <em>mất khả năng chọn/copy chữ, link, dấu trang</em>. Với PDF scan/ảnh thì rất hiệu quả.</div>
+          </div>
+        </section>
+      </div>
+
+      <footer>
+        <p> © 2025 hoangducbinh.prod 
+        <a href="https://github.com/hoangducbinh" 
+           class="text-blue-600 hover:text-blue-800 ml-2" 
+           target="_blank" 
+           rel="noopener noreferrer">
+          <span>GitHub</span>
+        </a></p>
+      </footer>
+    </div>
+
+    <!-- pdf.js (core + worker) -->
+     <script type="module">
+        import * as pdfjsLib from "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.mjs";
+
+        pdfjsLib.GlobalWorkerOptions.workerSrc =
+          "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.worker.mjs";
+
+        window.pdfjsLib = pdfjsLib;
+    </script>
+
+    <!-- jsPDF UMD -->
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>
